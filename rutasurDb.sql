@@ -1,5 +1,3 @@
-CREATE DATABASE  IF NOT EXISTS `rutasur_db` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
-USE `rutasur_db`;
 -- MySQL dump 10.13  Distrib 8.0.46, for Win64 (x86_64)
 --
 -- Host: 127.0.0.1    Database: rutasur_db
@@ -31,7 +29,7 @@ CREATE TABLE `taller_categoriaservicio` (
   `activa` tinyint(1) NOT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `nombre` (`nombre`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -40,7 +38,7 @@ CREATE TABLE `taller_categoriaservicio` (
 
 LOCK TABLES `taller_categoriaservicio` WRITE;
 /*!40000 ALTER TABLE `taller_categoriaservicio` DISABLE KEYS */;
-INSERT INTO `taller_categoriaservicio` VALUES (1,'Mantención Preventiva','Cambio de aceite, filtros y revisión general',1),(2,'Frenos','Revisión y reparación de frenos',1),(3,'Diagnóstico Electrónico','Servicio temporalmente no disponible',0);
+INSERT INTO `taller_categoriaservicio` VALUES (1,'Mantención Preventiva','Cambio de aceite, filtros y revisión general',1),(2,'Frenos','Revisión y reparación de frenos',1),(3,'Diagnóstico Electrónico','Servicio temporalmente no disponible',0),(4,'Servicio Postman','Prueba temporal1',1),(6,'Servicios Postman','Prueba temporal',1);
 /*!40000 ALTER TABLE `taller_categoriaservicio` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -63,7 +61,7 @@ CREATE TABLE `taller_cliente` (
   UNIQUE KEY `correo` (`correo`),
   UNIQUE KEY `usuario_id` (`usuario_id`),
   CONSTRAINT `taller_cliente_usuario_id_84109798_fk_auth_user_id` FOREIGN KEY (`usuario_id`) REFERENCES `auth_user` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -72,7 +70,7 @@ CREATE TABLE `taller_cliente` (
 
 LOCK TABLES `taller_cliente` WRITE;
 /*!40000 ALTER TABLE `taller_cliente` DISABLE KEYS */;
-INSERT INTO `taller_cliente` VALUES (1,'12345678-5','Ana Torres','ana@example.com','+56911111111',3),(2,'11111111-1','Luis Soto','luis@example.com','+56922222222',NULL),(3,'22222222-2','Camila Rojas','camila@example.com','+56933333333',NULL),(4,'9876543-3','Cliente Postman','postman@example.com','123456',NULL);
+INSERT INTO `taller_cliente` VALUES (1,'12345678-5','Ana Torres','ana@example.com','+56911111111',3),(2,'11111111-1','Luis Soto','luis@example.com','+56922222222',NULL),(3,'22222222-2','Camila Rojas','camila@example.com','+56933333333',NULL),(4,'9876543-3','Cliente Postman','postman@example.com','09999',NULL),(5,'9876542-3','Cliente Postman','postma@example.com','123456789',NULL),(7,'9876545-3','Cliente Postman','postmana@example.com','11111111',NULL);
 /*!40000 ALTER TABLE `taller_cliente` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -98,7 +96,7 @@ CREATE TABLE `taller_ordentrabajo` (
   KEY `taller_ordentrabajo_vehiculo_id_4591ebaa_fk_taller_vehiculo_id` (`vehiculo_id`),
   CONSTRAINT `taller_ordentrabajo_categoria_id_f4c9f4b6_fk_taller_ca` FOREIGN KEY (`categoria_id`) REFERENCES `taller_categoriaservicio` (`id`),
   CONSTRAINT `taller_ordentrabajo_vehiculo_id_4591ebaa_fk_taller_vehiculo_id` FOREIGN KEY (`vehiculo_id`) REFERENCES `taller_vehiculo` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -107,7 +105,7 @@ CREATE TABLE `taller_ordentrabajo` (
 
 LOCK TABLES `taller_ordentrabajo` WRITE;
 /*!40000 ALTER TABLE `taller_ordentrabajo` DISABLE KEYS */;
-INSERT INTO `taller_ordentrabajo` VALUES (1,'OT-001','Revisión inicial del motor',35000.00,'INGRESADA','2026-12-17 16:16:56.946154',1,1),(2,'OT-002','Cambio de pastillas en proceso',65000.00,'EN_REPARACION','2026-12-17 16:16:56.949155',2,2),(3,'OT-003','Cambio de aceite y filtros realizado',45000.00,'FINALIZADA','2026-12-17 16:16:56.951158',1,3),(4,'OT-004','Inspección de discos de freno',25000.00,'INGRESADA','2026-12-17 16:16:56.952154',2,4),(5,'OT-005','Reparación de frenos en proceso',80000.00,'EN_REPARACION','2026-12-17 16:16:56.954153',2,1),(6,'OT-006','Mantención completa y prueba realizada',90000.00,'FINALIZADA','2026-12-17 16:16:56.955663',1,2);
+INSERT INTO `taller_ordentrabajo` VALUES (1,'OT-001','Revisión inicial del motor',35000.00,'INGRESADA','2026-12-17 16:16:56.946154',1,1),(3,'OT-003','Cambio de aceite y filtros realizado',45000.00,'FINALIZADA','2026-12-17 16:16:56.951158',1,3),(4,'OT-004','Inspección de discos de freno',25000.00,'INGRESADA','2026-12-17 16:16:56.952154',2,4),(5,'OT-005','Reparación de frenos en proceso',80000.00,'EN_REPARACION','2026-12-17 16:16:56.954153',2,1),(6,'OT-006','Mantención completa y prueba realizada',90000.00,'FINALIZADA','2026-12-17 16:16:56.955663',1,2),(7,'OT-POSTMAN','Reparación comprobada por técnico',12345.00,'FINALIZADA','2026-12-18 03:12:15.779112',4,5),(9,'OT-POSTMANcito','Diagnóstico completo de prueba',12345.00,'INGRESADA','2026-12-18 04:04:39.882787',6,7);
 /*!40000 ALTER TABLE `taller_ordentrabajo` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -129,7 +127,7 @@ CREATE TABLE `taller_vehiculo` (
   UNIQUE KEY `patente` (`patente`),
   KEY `taller_vehiculo_propietario_id_ee19cc76_fk_taller_cliente_id` (`propietario_id`),
   CONSTRAINT `taller_vehiculo_propietario_id_ee19cc76_fk_taller_cliente_id` FOREIGN KEY (`propietario_id`) REFERENCES `taller_cliente` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -138,7 +136,7 @@ CREATE TABLE `taller_vehiculo` (
 
 LOCK TABLES `taller_vehiculo` WRITE;
 /*!40000 ALTER TABLE `taller_vehiculo` DISABLE KEYS */;
-INSERT INTO `taller_vehiculo` VALUES (1,'ABCD12','Toyota','Hilux',2020,1),(2,'EFGH34','Hyundai','Accent',2018,2),(3,'JKLM56','Ford','Ranger',2022,3),(4,'NPQR78','Kia','Rio',2019,1);
+INSERT INTO `taller_vehiculo` VALUES (1,'ABCD12','Toyota','Hilux',2020,1),(2,'EFGH34','Hyundai','Accent',2018,2),(3,'JKLM56','Ford','Ranger',2022,3),(4,'NPQR78','Kia','Rio',2019,1),(5,'AAAA99','Kia','Rio',2020,5),(7,'ZZ1Z99','Kia','soluto',2020,7);
 /*!40000 ALTER TABLE `taller_vehiculo` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -151,4 +149,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-17 14:01:16
+-- Dump completed on 2026-12-18  2:13:19
